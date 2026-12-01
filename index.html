@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flora Lexicon — สารานุกรมภาษาดอกไม้สากล &amp; สตูดิโอจัดแจกัน</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Editorial Top Navigation -->
+  <header class="sticky top-0 z-50 border-b border-[#E5DFD3] bg-[#FAF7F2]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <button id="brandResetBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5233] rounded-lg px-1 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-[#2F5233] text-[#FAF7F2] flex items-center justify-center shrink-0 shadow-xs">
+          <i data-lucide="flower-2" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <div class="font-serif-editorial text-xl sm:text-2xl font-bold leading-none tracking-tight text-[#1F2421]">
+            Flora Lexicon
+          </div>
+          <div class="text-[11px] text-[#5C665E] leading-tight mt-0.5 hidden md:block">
+            สารานุกรมภาษาดอกไม้ &amp; สตูดิโอจัดแจกันจำลอง
+          </div>
+        </div>
+      </button>
+
+      <!-- Main View Switcher Tabs -->
+      <nav class="inline-flex items-center rounded-xl border border-[#E5DFD3] bg-white p-1 gap-0.5 shadow-2xs" aria-label="มุมมองหลัก">
+        <button type="button" data-view="catalog" class="view-tab-btn nav-tab-active inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>สารานุกรม</span>
+        </button>
+        <button type="button" data-view="studio" class="view-tab-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#5C665E] hover:text-[#1F2421] transition-all">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span>จัดแจกัน</span>
+          <span id="studioCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#B85D43] text-white text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-view="guides" class="view-tab-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#5C665E] hover:text-[#1F2421] transition-all">
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">เดือนเกิด &amp; โอกาส</span>
+          <span class="sm:hidden">คู่มือ</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: Language & Bouquet Drawer -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="hidden sm:inline-flex items-center rounded-lg border border-[#E5DFD3] bg-white p-0.5 text-xs font-medium" role="group" aria-label="Language mode">
+          <button type="button" data-lang="both" class="lang-btn px-2 py-1 rounded-md transition-colors bg-[#2F5233] text-white">TH+EN</button>
+          <button type="button" data-lang="th" class="lang-btn px-2 py-1 rounded-md transition-colors text-[#5C665E] hover:text-[#1F2421]">ไทย</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md transition-colors text-[#5C665E] hover:text-[#1F2421]">EN</button>
+        </div>
+
+        <button id="openOracleQuickBtn" type="button" title="สุ่มดอกไม้สื่อใจประจำวัน" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-lg border border-[#C6953B]/40 bg-[#FBF6EA] hover:bg-[#F5EBD3] text-[#8A621C] text-xs font-medium transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">สุ่มดอกไม้</span>
+        </button>
+
+        <button id="openBouquetBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-[#2F5233]/25 bg-white hover:bg-[#EAF1EB] text-[#2F5233] text-xs sm:text-sm font-medium transition-colors">
+          <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">ช่อที่บันทึก</span>
+          <span id="bouquetCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#2F5233] text-white text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       VIEW 1: CATALOG & DISCOVERY VIEW
+       ============================================================ -->
+  <div id="catalogView" class="flex-1 flex flex-col">
+    <!-- Herbarium Hero & Search Console -->
+    <section class="border-b border-[#E5DFD3] bg-gradient-to-b from-[#F4EFE5] via-[#F7F3EA] to-[#FAF7F2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-[#2F5233] bg-[#EAF1EB] border border-[#2F5233]/15 rounded-full px-3 py-1 mb-3">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span id="heroStatsBadge">กำลังโหลดคลังข้อมูลดอกไม้ที่ตรวจสอบแล้ว...</span>
+            </div>
+            <h1 class="font-serif-editorial text-3xl sm:text-5xl font-bold tracking-tight text-[#1F2421] leading-[1.12]">
+              คลังภาษาดอกไม้ฉบับสมบูรณ์
+              <span class="block text-lg sm:text-2xl font-medium italic text-[#5C665E] mt-1">
+                Verified Floriography, Color Index &amp; Interactive Vase Atelier
+              </span>
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-[15px] text-[#5C665E] leading-relaxed max-w-2xl">
+              ตรวจสอบความหมายและภาพถ่ายพฤกษศาสตร์จริงใหม่ทุกชนิด ครอบคลุมภาษาดอกไม้วิกตอเรียน ฮานะโคโตบะญี่ปุ่น และไม้มงคลไทย พร้อมแบ่งตามเฉดสี ความปลอดภัยต่อสัตว์เลี้ยง และสตูดิโอทดลองจัดแจกันจำลอง
+            </p>
+          </div>
+
+          <!-- Quick Launch Studio CTA -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="heroLaunchStudioBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F5233] hover:bg-[#223D25] text-white text-sm font-medium shadow-sm transition">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+              <span>เปิดสตูดิโอทดลองจัดแจกัน</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dual-Mode Search Box -->
+        <div class="mt-6 bg-white border border-[#DCD4C4] rounded-2xl p-3 sm:p-4 shadow-xs">
+          <div class="flex flex-col md:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-5 h-5 text-[#5C665E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="searchInput"
+                type="text"
+                autocomplete="off"
+                placeholder="ค้นหาชื่อดอกไม้ (เช่น กุหลาบ, ราชพฤกษ์, Peony, Sakura) หรือความหมาย (เช่น รักแรกพบ, ขอโทษ, มั่งคั่ง, hope)..."
+                class="w-full pl-11 pr-10 py-2.5 sm:py-3 rounded-xl border border-[#E5DFD3] bg-[#FAF7F2]/60 text-sm sm:text-base text-[#1F2421] placeholder:text-[#8A928B] focus:outline-none focus:bg-white focus:border-[#2F5233] focus:ring-2 focus:ring-[#2F5233]/15 transition"
+              />
+              <button id="clearSearchBtn" type="button" aria-label="ล้างคำค้นหา" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#5C665E] hover:bg-[#EFEAE0] hover:text-[#1F2421]">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="inline-flex items-center rounded-xl border border-[#E5DFD3] bg-[#FAF7F2] p-1 shrink-0 self-start md:self-stretch" role="group" aria-label="โหมดการค้นหา">
+              <button type="button" data-search-mode="all" class="search-mode-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors bg-[#2F5233] text-white">ทั้งหมด</button>
+              <button type="button" data-search-mode="name" class="search-mode-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-[#5C665E] hover:text-[#1F2421]">ชื่อดอกไม้</button>
+              <button type="button" data-search-mode="meaning" class="search-mode-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-[#5C665E] hover:text-[#1F2421]">ความหมาย</button>
+            </div>
+          </div>
+
+          <!-- Quick Meaning Chips -->
+          <div class="mt-3 pt-3 border-t border-[#F0EAE0] flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-[#5C665E] mr-1">ความหมายยอดนิยม:</span>
+            <div id="quickMeaningChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- COLOR FILTER BAR (แบ่งตามสี) -->
+        <div class="mt-4 bg-white border border-[#E5DFD3] rounded-2xl p-3.5 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <i data-lucide="palette" class="w-4 h-4 text-[#2F5233]"></i>
+              <span class="text-xs sm:text-sm font-semibold text-[#1F2421]">แบ่งตามเฉดสีดอกไม้ · Filter by Color</span>
+              <span class="text-[11px] text-[#5C665E] hidden sm:inline">(เลือกหลายสีพร้อมกันได้)</span>
+            </div>
+            <!-- Curated Palette Mood Shortcuts -->
+            <div id="colorPalettePresets" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+          <div id="colorFilterBar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Secondary Filters: Mood, Tradition, Pet Safety & Sort -->
+        <div class="mt-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="moodFilters" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm shrink-0">
+              <label for="sortSelect" class="text-[#5C665E] font-medium">เรียง:</label>
+              <select id="sortSelect" class="rounded-lg border border-[#E5DFD3] bg-white px-2.5 py-1.5 text-xs sm:text-sm text-[#1F2421] focus:outline-none focus:border-[#2F5233]">
+                <option value="en-asc">A → Z (English)</option>
+                <option value="en-desc">Z → A (English)</option>
+                <option value="th-asc">ก → ฮ (ภาษาไทย)</option>
+                <option value="color">ตามเฉดสี</option>
+                <option value="mood">ตามหมวดความหมาย</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tradition + Occasion + Pet Safe Strip -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <!-- Origin pills -->
+            <div id="originFilters" class="inline-flex flex-wrap items-center gap-1.5"></div>
+
+            <span class="h-4 w-px bg-[#DCD4C4] hidden sm:inline-block mx-0.5"></span>
+
+            <!-- Occasion Select -->
+            <select id="occasionSelect" aria-label="กรองตามโอกาส" class="rounded-full border border-[#E5DFD3] bg-white px-3 py-1.5 text-xs font-medium text-[#3C453E] focus:outline-none focus:border-[#2F5233]">
+              <option value="all">ทุกโอกาสพิเศษ (All Occasions)</option>
+              <option value="romance">รัก / วาเลนไทน์ / ขอแต่งงาน</option>
+              <option value="wedding">งานแต่งงาน / ช่อเจ้าสาว</option>
+              <option value="mother">วันแม่ / ผู้ใหญ่ที่เคารพ</option>
+              <option value="friendship">มิตรภาพ / ขอบคุณ</option>
+              <option value="graduation">รับปริญญา / แสดงความยินดี</option>
+              <option value="getwell">เยี่ยมไข้ / ให้กำลังใจ</option>
+              <option value="housewarming">ขึ้นบ้านใหม่ / เสริมสิริมงคล</option>
+              <option value="apology">ขอโทษ / ง้อคืนดี</option>
+              <option value="sympathy">ไว้อาลัย / รำลึกถึง</option>
+            </select>
+
+            <!-- Pet Safe Toggle -->
+            <button id="petSafeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E5DFD3] bg-white hover:border-[#2F5233]/40 text-xs font-medium text-[#3C453E] transition-colors">
+              <i data-lucide="paw-print" class="w-3.5 h-3.5 text-[#2F5233]"></i>
+              <span>ปลอดภัยต่อสุนัข/แมวเท่านั้น</span>
+            </button>
+
+            <!-- Hide Caution Toggle -->
+            <button id="onlyPositiveToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E5DFD3] bg-white hover:border-[#2F5233]/40 text-xs font-medium text-[#3C453E] transition-colors">
+              <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-[#B85D43]"></i>
+              <span>ซ่อนดอกหมายเตือนใจวิกตอเรียน</span>
+            </button>
+          </div>
+
+          <!-- A-Z Quick Jump Strip -->
+          <div id="alphaBar" class="flex items-center gap-1 overflow-x-auto pb-1 thin-scroll" aria-label="กรองตามตัวอักษร A ถึง Z"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Specimen Catalog Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="text-sm text-[#5C665E]">
+          แสดงผล <strong id="visibleCount" class="text-[#1F2421]">0</strong> จาก <span id="totalCount">0</span> ชนิด
+          <span id="activeFilterSummary" class="ml-1 text-[#2F5233] font-medium"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="photoVerifyBadge" class="text-xs text-[#2F5233] bg-[#EAF1EB] px-2.5 py-1 rounded-full hidden sm:inline-flex items-center gap-1.5 font-medium">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            ภาพพฤกษศาสตร์จริงผ่านการตรวจสอบแล้ว 100%
+          </span>
+          <button id="resetAllFiltersBtn" type="button" class="hidden text-xs font-semibold text-[#B85D43] hover:underline">
+            ล้างตัวกรองทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- Specimen Grid -->
+      <div id="flowerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <!-- Load More Pagination Controls -->
+      <div id="loadMoreWrap" class="hidden mt-8 flex flex-col items-center gap-2">
+        <button id="loadMoreBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-[#CFC6B4] hover:border-[#2F5233] hover:bg-[#EAF1EB] text-[#2F5233] text-sm font-semibold shadow-2xs transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span id="loadMoreLabel">โหลดดอกไม้เพิ่มเติม</span>
+        </button>
+        <p id="loadMoreHint" class="text-xs text-[#5C665E]"></p>
+      </div>
+
+      <!-- Helpful Empty State -->
+      <div id="emptyState" class="hidden py-16 px-6 text-center bg-white border border-[#E5DFD3] rounded-2xl">
+        <div class="w-12 h-12 mx-auto rounded-full bg-[#FAF7F2] border border-[#E5DFD3] flex items-center justify-center text-[#5C665E] mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h2 class="font-serif-editorial text-2xl font-semibold text-[#1F2421]">ไม่พบดอกไม้ที่ตรงกับเงื่อนไข</h2>
+        <p class="mt-1.5 text-sm text-[#5C665E] max-w-md mx-auto">
+          ลองลดเงื่อนไขตัวกรองสีหรือเปลี่ยนโหมดค้นหาเป็น "ทั้งหมด" เพื่อดูดอกไม้ในคลังทั้งหมด
+        </p>
+        <button id="emptyResetBtn" type="button" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2F5233] text-white text-sm font-medium hover:bg-[#223D25] transition-colors">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>แสดงดอกไม้ทั้งหมด</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       VIEW 2: INTERACTIVE VIRTUAL VASE STUDIO
+       ============================================================ -->
+  <section id="studioView" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Studio Header Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-medium text-[#B85D43] bg-[#FAF0EC] border border-[#B85D43]/20 rounded-full px-3 py-0.5 mb-1">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+          <span>Interactive Virtual Vase Atelier</span>
+        </div>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1F2421] leading-tight">
+          สตูดิโอทดลองจัดดอกไม้ลงแจกัน
+        </h2>
+        <p class="text-xs sm:text-sm text-[#5C665E]">
+          เลือกแจกันที่ชอบ เพิ่มดอกไม้จากคลังกว่า 800 ชนิดและใบไม้แซม จากนั้นลากจัดตำแหน่ง ปรับความสูง มุมเอียง และขนาดของแต่ละก้านได้อย่างอิสระ
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="studioUndoBtn" type="button" disabled class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DFD3] bg-white hover:bg-[#FAF7F2] disabled:opacity-40 text-xs font-medium text-[#1F2421] transition">
+          <i data-lucide="undo-2" class="w-4 h-4"></i>
+          <span>ย้อนกลับ</span>
+        </button>
+        <button id="studioSaveSnapshotBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#E5DFD3] bg-white hover:bg-[#EAF1EB] text-xs font-medium text-[#2F5233] transition">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span>บันทึกแบบจัดนี้</span>
+        </button>
+        <button id="studioExportPngBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2F5233] hover:bg-[#223D25] text-white text-xs sm:text-sm font-medium shadow-xs transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>ดาวน์โหลดภาพแจกัน (.PNG)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-Column Atelier Workspace -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5 items-start">
+
+      <!-- LEFT COLUMN (3 cols): Flower & Greenery Picker -->
+      <aside class="md:col-span-4 lg:col-span-3 bg-white border border-[#E5DFD3] rounded-2xl overflow-hidden flex flex-col max-h-[760px]">
+        <!-- Sub-tabs: Flowers / Greenery / Recipes -->
+        <div class="grid grid-cols-3 border-b border-[#E5DFD3] bg-[#FAF7F2] p-1 gap-1 text-xs font-medium">
+          <button type="button" data-picker-tab="flowers" class="picker-tab-btn py-2 rounded-lg bg-[#2F5233] text-white transition">ดอกไม้</button>
+          <button type="button" data-picker-tab="greenery" class="picker-tab-btn py-2 rounded-lg text-[#5C665E] hover:text-[#1F2421] transition">ใบไม้แซม</button>
+          <button type="button" data-picker-tab="recipes" class="picker-tab-btn py-2 rounded-lg text-[#5C665E] hover:text-[#1F2421] transition">เซตแนะนำ</button>
+        </div>
+
+        <!-- Flowers Picker Panel -->
+        <div id="pickerFlowersPanel" class="flex-1 flex flex-col min-h-0">
+          <div class="p-3 border-b border-[#F0EAE0] space-y-2.5">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-[#5C665E] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="studioSearchInput" type="text" placeholder="ค้นหาดอกไม้ใส่แจกัน..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E5DFD3] bg-[#FAF7F2]/60 text-xs focus:outline-none focus:bg-white focus:border-[#2F5233]" />
+            </div>
+            <!-- Mini Color Swatches inside Studio -->
+            <div id="studioColorDots" class="flex flex-wrap items-center gap-1"></div>
+          </div>
+          <div id="studioFlowerPickerList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 thin-scroll"></div>
+        </div>
+
+        <!-- Greenery Picker Panel -->
+        <div id="pickerGreeneryPanel" class="hidden flex-1 overflow-y-auto p-3 space-y-2 thin-scroll"></div>
+
+        <!-- Recipes Picker Panel -->
+        <div id="pickerRecipesPanel" class="hidden flex-1 overflow-y-auto p-3 space-y-2.5 thin-scroll"></div>
+      </aside>
+
+      <!-- CENTER COLUMN (5 cols): Interactive Live Vase Canvas -->
+      <div class="md:col-span-8 lg:col-span-5 flex flex-col gap-3.5">
+        <!-- Vase Selector Strip -->
+        <div class="bg-white border border-[#E5DFD3] rounded-2xl p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-[#1F2421] flex items-center gap-1.5">
+              <i data-lucide="amphora" class="w-3.5 h-3.5 text-[#2F5233]"></i>
+              เลือกทรงแจกัน (8 สไตล์)
+            </span>
+            <div id="backdropDots" class="flex items-center gap-1.5" title="เปลี่ยนฉากหลังสตูดิโอ"></div>
+          </div>
+          <div id="vaseSelectorGrid" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
+
+        <!-- Interactive Arrangement Stage -->
+        <div class="bg-white border border-[#DCD4C4] rounded-2xl p-2.5 shadow-sm">
+          <div id="vaseStage" class="studio-stage studio-bg-sunlit isolate rounded-xl w-full aspect-[4/5] relative">
+            <!-- Tabletop horizon -->
+            <div class="studio-table-line"></div>
+
+            <!-- Layer 1: Back of Vase + Water (SVG) -->
+            <svg id="vaseBackSvg" viewBox="0 0 400 500" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+            <!-- Layer 2: Stems & Botanical Greenery (SVG) -->
+            <svg id="vaseStemsSvg" viewBox="0 0 400 500" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+
+            <!-- Layer 3: Front of Vase (Opaque ceramic body OR translucent glass sheen) -->
+            <svg id="vaseFrontSvg" viewBox="0 0 400 500" class="absolute inset-0 w-full h-full pointer-events-none z-30"></svg>
+
+            <!-- Layer 4: Draggable Flower Heads (DOM overlay synced to 400x500 coord space) -->
+            <div id="vaseBloomsLayer" class="absolute inset-0 z-40"></div>
+
+            <!-- Empty Stage Guidance Overlay -->
+            <div id="vaseEmptyHint" class="absolute inset-x-6 top-10 z-50 pointer-events-none text-center">
+              <div class="inline-block bg-white/85 backdrop-blur-xs border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-xs">
+                <p class="font-serif-editorial text-lg font-bold text-[#1F2421]">เริ่มจัดแจกันของคุณ</p>
+                <p class="text-xs text-[#5C665E] mt-0.5">คลิกเลือกดอกไม้ทางซ้าย หรือเลือก "เซตแนะนำ" เพื่อทดลองจัดทันที</p>
+              </div>
+            </div>
+
+            <!-- Stage Top-Left Controls -->
+            <div class="absolute top-3 left-3 z-50 flex items-center gap-1.5">
+              <button id="toggleBreezeBtn" type="button" title="สลับเอฟเฟกต์ลมพัดอ่อนๆ" class="px-2.5 py-1.5 rounded-lg bg-white/85 hover:bg-white backdrop-blur-xs border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] flex items-center gap-1 shadow-2xs transition">
+                <i data-lucide="wind" class="w-3.5 h-3.5 text-[#2F5233]"></i>
+                <span>ลมพัด</span>
+              </button>
+              <button id="toggleLabelsBtn" type="button" title="แสดง/ซ่อนป้ายชื่อดอกไม้" class="px-2.5 py-1.5 rounded-lg bg-white/85 hover:bg-white backdrop-blur-xs border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] flex items-center gap-1 shadow-2xs transition">
+                <i data-lucide="tag" class="w-3.5 h-3.5 text-[#5C665E]"></i>
+                <span>ป้ายชื่อ</span>
+              </button>
+            </div>
+
+            <!-- Stage Top-Right Stem Counter -->
+            <div id="stageStemCounter" class="absolute top-3 right-3 z-50 px-2.5 py-1 rounded-full bg-[#1F2421]/75 text-white text-[11px] font-medium backdrop-blur-xs">
+              0 ก้าน
+            </div>
+          </div>
+
+          <!-- Auto-Arrange & Stage Toolbar -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-[#5C665E]">จัดทรงอัตโนมัติ:</span>
+              <button type="button" data-arrange="dome" class="arrange-preset-btn px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#EAF1EB] border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] transition">ทรงโดม</button>
+              <button type="button" data-arrange="meadow" class="arrange-preset-btn px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#EAF1EB] border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] transition">ทุ่งธรรมชาติ</button>
+              <button type="button" data-arrange="ikebana" class="arrange-preset-btn px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#EAF1EB] border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] transition">อิเคบานะ</button>
+              <button type="button" data-arrange="fan" class="arrange-preset-btn px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#EAF1EB] border border-[#E5DFD3] text-[11px] font-medium text-[#1F2421] transition">ทรงพัดโปร่ง</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="studioShuffleBtn" type="button" title="สลับตำแหน่งสุ่ม" class="p-1.5 rounded-lg border border-[#E5DFD3] hover:bg-[#FAF7F2] text-[#5C665E] hover:text-[#1F2421] transition">
+                <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+              </button>
+              <button id="studioClearBtn" type="button" title="ล้างดอกไม้ในแจกันทั้งหมด" class="px-2.5 py-1 rounded-lg border border-[#E5DFD3] hover:bg-[#FAF0EC] text-[11px] font-medium text-[#B85D43] transition">
+                ล้างแจกัน
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols): Stem Inspector & Bouquet Meaning Intelligence -->
+      <div class="md:col-span-12 lg:col-span-4 space-y-4">
+        <!-- Per-Stem Interactive Inspector -->
+        <div class="bg-white border border-[#E5DFD3] rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#2F5233] flex items-center gap-1.5">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              ปรับแต่งก้านที่เลือก · Stem Inspector
+            </h3>
+            <span class="text-[11px] text-[#5C665E]">ลากดอกไม้บนแจกันได้โดยตรง</span>
+          </div>
+          <div id="stemInspectorContent"></div>
+        </div>
+
+        <!-- Live Meaning, Color Harmony, Pet Safety & Victorian Etiquette Analyzer -->
+        <div class="bg-white border border-[#E5DFD3] rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-editorial text-xl font-bold text-[#1F2421] flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#C6953B]"></i>
+              ถอดรหัสความหมายแจกันนี้
+            </h3>
+            <button id="copyStudioCardBtn" type="button" class="text-xs font-medium text-[#2F5233] hover:underline flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              คัดลอกการ์ด
+            </button>
+          </div>
+          <div id="studioAnalyzerContent"></div>
+        </div>
+
+        <!-- Saved Vase Snapshots -->
+        <div id="savedSnapshotsCard" class="bg-white border border-[#E5DFD3] rounded-2xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#5C665E] mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="folder-heart" class="w-4 h-4 text-[#B85D43]"></i>
+            แจกันที่บันทึกไว้ (Saved Arrangements)
+          </h3>
+          <div id="savedSnapshotsList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VIEW 3: GUIDES (BIRTH MONTHS, THAI 7-DAY COLORS, OCCASIONS, ORACLE)
+       ============================================================ -->
+  <section id="guidesView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <!-- Daily Flower Oracle Banner -->
+    <div id="dailyOracleBanner" class="rounded-3xl border border-[#DCD4C4] bg-gradient-to-br from-[#F6EFE2] via-white to-[#EEF4EE] p-6 sm:p-8 shadow-xs"></div>
+
+    <!-- 12 Birth Month Flowers -->
+    <div>
+      <div class="mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#2F5233]">Birth Month Floriography</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1F2421]">ดอกไม้ประจำเดือนเกิด (มกราคม – ธันวาคม)</h2>
+        <p class="text-sm text-[#5C665E] mt-1">เลือกเดือนเกิดเพื่อดูดอกไม้ประจำเดือนหลักและรอง พร้อมกดทดลองจัดช่อลงแจกันได้ทันที</p>
+      </div>
+      <div id="birthMonthTabs" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-1.5 mb-4"></div>
+      <div id="birthMonthDetail" class="bg-white border border-[#E5DFD3] rounded-2xl p-5"></div>
+    </div>
+
+    <!-- Thai 7-Day Auspicious Color Flowers -->
+    <div>
+      <div class="mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">Thai Cultural Palette</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1F2421]">ดอกไม้มงคลประจำวันเกิด 7 วัน (สีมงคลไทย)</h2>
+        <p class="text-sm text-[#5C665E] mt-1">เลือกวันเกิดเพื่อค้นหาดอกไม้โทนสีประจำวันทั้งดอกไม้ไทยแท้และดอกไม้สากล</p>
+      </div>
+      <div id="thaiDayTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-4"></div>
+      <div id="thaiDayResults" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+
+    <!-- Curated Occasion Bouquet Recipes -->
+    <div>
+      <div class="mb-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#2F5233]">Curated Bouquet Recipes</span>
+        <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#1F2421]">สูตรจัดแจกันตามโอกาสสำคัญ</h2>
+        <p class="text-sm text-[#5C665E] mt-1">คลิก "ลองจัดเซตนี้ลงแจกัน" เพื่อเปิดชุดดอกไม้พร้อมแจกันที่เหมาะสมในสตูดิโอทันที</p>
+      </div>
+      <div id="occasionRecipesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer & Primary Sources -->
+  <footer class="border-t border-[#E5DFD3] bg-[#F4EFE5] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-xs sm:text-sm text-[#5C665E]">
+      <div class="flex flex-col md:flex-row justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="font-serif-editorial text-lg font-bold text-[#1F2421]">แหล่งอ้างอิงหลักที่ตรวจสอบแล้ว (Verified Primary Sources)</div>
+          <p class="mt-1.5 leading-relaxed">
+            ความหมายและข้อมูลพฤกษศาสตร์ผ่านการรีเสิร์ชและสอบทานจาก
+            <a href="https://www.almanac.com/flower-meanings-language-flowers" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">The Old Farmer's Almanac</a>,
+            <a href="https://en.wikipedia.org/wiki/List_of_plants_with_symbolism" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">Wikipedia: List of plants with symbolism</a>,
+            <a href="https://en.wikipedia.org/wiki/Language_of_flowers" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">Language of flowers</a>,
+            <a href="https://en.wikipedia.org/wiki/Hanakotoba" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">Hanakotoba (花言葉)</a>,
+            <a href="https://www.interflora.co.uk/blog/flower-guides/flower-meanings" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">Interflora</a>,
+            <a href="https://www.ftd.com/blog/flower-meanings-and-symbolism" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">FTD</a>,
+            <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants" target="_blank" rel="noopener noreferrer" class="text-[#2F5233] underline hover:text-[#1F2421]">ASPCA Pet Safety</a>
+            และฐานข้อมูลพฤกษศาสตร์ไทย
+          </p>
+        </div>
+        <div class="text-xs text-[#5C665E] md:text-right">
+          <div>ภาพถ่ายดอกไม้จริงทุกชนิดตรวจสอบผ่าน <strong>Wikimedia Commons &amp; Wikipedia</strong></div>
+          <div class="mt-1">คลิกที่ดอกไม้เพื่ออ่านบริบททางวัฒนธรรม ดูดอกไม้คู่สี หรือเพิ่มลงสตูดิโอจัดแจกัน</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Specimen Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-[#1F2421]/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="absolute inset-0"></div>
+    <div class="animate-modal-in relative z-10 w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-[#FAF7F2] border border-[#DCD4C4] rounded-2xl shadow-2xl thin-scroll">
+      <button id="closeModalBtn" type="button" aria-label="ปิดหน้าต่าง" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1F2421] shadow flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Daily Oracle Modal -->
+  <div id="oracleModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#1F2421]/65 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div id="oracleBackdrop" class="absolute inset-0"></div>
+    <div class="animate-modal-in relative z-10 w-full max-w-lg bg-[#FAF7F2] border border-[#DCD4C4] rounded-3xl shadow-2xl overflow-hidden">
+      <button id="closeOracleBtn" type="button" aria-label="ปิด" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1F2421] shadow flex items-center justify-center">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="oracleModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Bouquet Composer Drawer -->
+  <div id="bouquetDrawer" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="ช่อความหมายของฉัน">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-[#1F2421]/50 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FAF7F2] border-l border-[#DCD4C4] shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-[#E5DFD3] bg-white flex items-center justify-between">
+        <div>
+          <h2 class="font-serif-editorial text-xl font-bold text-[#1F2421]">ช่อความหมายที่บันทึก · My Bouquet</h2>
+          <p class="text-xs text-[#5C665E]">รวมดอกไม้ที่ชอบเพื่อแปลความหมายหรือส่งไปจัดแจกัน</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="ปิดแถบช่อดอกไม้" class="p-2 rounded-lg text-[#5C665E] hover:bg-[#FAF7F2] hover:text-[#1F2421]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="bouquetList" class="flex-1 overflow-y-auto p-5 space-y-3 thin-scroll"></div>
+      <div class="p-4 border-t border-[#E5DFD3] bg-white space-y-2">
+        <button id="sendBouquetToStudioBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#B85D43] hover:bg-[#9E4C35] disabled:opacity-40 text-white text-sm font-medium flex items-center justify-center gap-2 transition">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span>ส่งช่อนี้ไปทดลองจัดลงแจกัน</span>
+        </button>
+        <button id="copyBouquetBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#2F5233] hover:bg-[#223D25] disabled:opacity-40 text-white text-sm font-medium flex items-center justify-center gap-2 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>คัดลอกคำแปลความหมายช่อดอกไม้ (TH/EN)</span>
+        </button>
+        <button id="clearBouquetBtn" type="button" class="w-full py-2 px-4 rounded-xl border border-[#E5DFD3] hover:bg-[#FAF7F2] disabled:opacity-40 text-[#B85D43] text-xs font-medium transition">
+          ล้างรายการที่บันทึกทั้งหมด
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-xl bg-[#1F2421] text-white text-xs sm:text-sm font-medium shadow-xl"></div>
+
+  <!-- Data & Application Scripts (Classic script tags so file:// and http:// both work seamlessly!) -->
+  <script src="data/flowers.js"></script>
+  <script src="js/vase-studio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
